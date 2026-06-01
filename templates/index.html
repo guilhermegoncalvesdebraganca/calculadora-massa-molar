@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculadora de Massa Molar</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Calculadora de Massa Molar</h1>
+
+        <p class="descricao">
+            Digite uma fórmula química para calcular sua massa molar.
+        </p>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="formula"
+                placeholder="Ex: H2O, H2SO4, Ca(OH)2"
+                required>
+
+            <button type="submit">
+                Calcular
+            </button>
+
+        </form>
+
+        {% if massa_molar %}
+
+        <div class="resultado">
+
+            <h2>Resultado</h2>
+
+            <p>
+                <strong>Fórmula:</strong>
+                {{ formula }}
+            </p>
+
+            <p>
+                <strong>Massa molar:</strong>
+                {{ massa_molar }} g/mol
+            </p>
+
+            <h3>Elementos encontrados</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Elemento</th>
+                        <th>Quantidade</th>
+                        <th>Massa Atômica</th>
+                        <th>Contribuição</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in elementos %}
+
+                    <tr>
+
+                        <td>{{ item.simbolo }}</td>
+
+                        <td>{{ item.quantidade }}</td>
+
+                        <td>{{ item.massa_atomica }}</td>
+
+                        <td>{{ item.subtotal }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <h3>Equação do cálculo</h3>
+
+            <div class="equacao">
+
+                {{ equacao }}
+
+                <br><br>
+
+                =
+
+                <br><br>
+
+                <strong>
+                    {{ massa_molar }} g/mol
+                </strong>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <footer>
+
+        <p>
+            Calculadora de Massa Molar • Desenvolvida com Python, Flask, ChemPy e Mendeleev
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
